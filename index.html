@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0C2218">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sri Lakshmi Industries">
+  <title>Sri Lakshmi Industries</title>
+  <link rel="manifest" href="manifest-owner.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="owner-icon-192.png">
+  <link rel="apple-touch-icon" href="owner-icon-512.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%; height: 100%; height: 100dvh; overflow: hidden;
+      background: #0C2218; font-family: system-ui, -apple-system, sans-serif;
+    }
+    #splash {
+      position: fixed; inset: 0; background: #0C2218;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 10; transition: opacity 0.35s ease;
+    }
+    #splash img {
+      width: 140px; height: 140px; object-fit: cover; border-radius: 28px;
+      border: 2px solid #E1B544; box-shadow: 0 10px 28px rgba(0,0,0,0.45); margin-bottom: 14px;
+    }
+    #splash h2 { color: #FAF1D6; font-size: 19px; font-weight: 700; margin-bottom: 6px; }
+    #splash p { color: #E1B544; font-size: 13px; }
+    iframe { width: 100%; height: 100%; border: none; display: block; }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <img src="owner-icon-512.png" alt="Sri Lakshmi Industries">
+    <h2>Sri Lakshmi Industries</h2>
+    <p>లోడ్ అవుతోంది...</p>
+  </div>
+  <iframe id="appFrame" src="https://script.google.com/macros/s/AKfycbyb2oE19S0shXMrM_k88xEguhvCPKHJWEZ3cKWFaFabNvuB1zgZWlmfIaTdV-DShS8B/exec" allow="geolocation; camera; microphone"
+    onload="setTimeout(function(){ var s=document.getElementById('splash'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; }, 350); } }, 400);">
+  </iframe>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function() {
+        navigator.serviceWorker.register('./sw.js').catch(function() {});
+      });
+    }
+  </script>
+</body>
+</html>
