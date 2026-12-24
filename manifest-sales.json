@@ -1,9 +1,9 @@
 {
-  "id": "./sales.html",
+  "id": "./sales.html?app=salesman",
   "name": "Salesman App",
   "short_name": "Salesman App",
   "start_url": "./sales.html",
-  "scope": "./",
+  "scope": "./sales.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#EDF7F0",
